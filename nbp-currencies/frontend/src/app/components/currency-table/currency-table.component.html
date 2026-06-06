@@ -1,0 +1,149 @@
+<!-- Sekcja statystyk bazy danych -->
+<div class="stats-bar" *ngIf="stats">
+  <span>Walut w bazie: <strong>{{ stats.liczba_walut }}</strong></span>
+  <span>Kursów w bazie: <strong>{{ stats.liczba_kursow }}</strong></span>
+  <span *ngIf="stats.pierwsza_data">
+    Zakres: <strong>{{ stats.pierwsza_data }} – {{ stats.ostatnia_data }}</strong>
+  </span>
+</div>
+
+<!-- Sekcja pobierania danych z NBP -->
+<section class="card">
+  <h2>Pobierz dane z NBP</h2>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="fetch-od">Data od</label>
+      <input
+        id="fetch-od"
+        type="date"
+        [(ngModel)]="fetchRequest.data_od"
+        [max]="fetchRequest.data_do"
+      />
+    </div>
+    <div class="form-group">
+      <label for="fetch-do">Data do</label>
+      <input
+        id="fetch-do"
+        type="date"
+        [(ngModel)]="fetchRequest.data_do"
+        [min]="fetchRequest.data_od"
+      />
+    </div>
+    <div class="form-group">
+      <label for="fetch-tabela">Tabela NBP</label>
+      <select id="fetch-tabela" [(ngModel)]="fetchRequest.tabela">
+        <option value="A">Tabela A (główne waluty)</option>
+        <option value="B">Tabela B (egzotyczne)</option>
+      </select>
+    </div>
+    <div class="form-group form-group--action">
+      <button
+        class="btn-primary"
+        (click)="fetchFromNBP()"
+        [disabled]="isFetching"
+      >
+        {{ isFetching ? 'Pobieranie...' : '⬇ Pobierz z NBP' }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Komunikaty -->
+<div class="alert alert-success" *ngIf="successMessage">
+  {{ successMessage }}
+  <button class="btn-close" (click)="clearMessages()">✕</button>
+</div>
+<div class="alert alert-error" *ngIf="errorMessage">
+  {{ errorMessage }}
+  <button class="btn-close" (click)="clearMessages()">✕</button>
+</div>
+
+<!-- Sekcja filtrowania i wyświetlania kursów -->
+<section class="card">
+  <h2>Przeglądaj kursy walut</h2>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="filter-od">Data od</label>
+      <input
+        id="filter-od"
+        type="date"
+        [(ngModel)]="filterDataOd"
+        [max]="filterDataDo"
+      />
+    </div>
+    <div class="form-group">
+      <label for="filter-do">Data do</label>
+      <input
+        id="filter-do"
+        type="date"
+        [(ngModel)]="filterDataDo"
+        [min]="filterDataOd"
+      />
+    </div>
+    <div class="form-group">
+      <label for="filter-waluta">Waluta</label>
+      <select id="filter-waluta" [(ngModel)]="filterKodWaluty">
+        <option value="">— Wszystkie —</option>
+        <option *ngFor="let c of currencies" [value]="c.kod">
+          {{ c.kod }} – {{ c.nazwa }}
+        </option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="filter-grupuj">Grupuj według</label>
+      <select id="filter-grupuj" [(ngModel)]="selectedGroupBy">
+        <option *ngFor="let opt of groupByOptions" [value]="opt.value">
+          {{ opt.label }}
+        </option>
+      </select>
+    </div>
+    <div class="form-group form-group--action">
+      <button
+        class="btn-primary"
+        (click)="loadRates()"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Ładowanie...' : '🔍 Wyświetl kursy' }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Spinner ładowania -->
+<div class="loading" *ngIf="isLoading">
+  Wczytywanie danych…
+</div>
+
+<!-- Wyniki — tabele zgrupowane -->
+<div *ngIf="!isLoading && rateGroups.length > 0">
+  <div class="result-group" *ngFor="let group of rateGroups">
+    <h3 class="group-title">{{ getGroupLabel(group.okres) }}</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Kod</th>
+            <th>Nazwa waluty</th>
+            <th>Kurs średni (PLN)</th>
+            <th>Tabela</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let kurs of group.kursy">
+            <td>{{ kurs.data }}</td>
+            <td><strong>{{ kurs.kod_waluty }}</strong></td>
+            <td>{{ kurs.nazwa_waluty }}</td>
+            <td class="rate-value">{{ kurs.kurs_sredni | number:'1.4-4' }}</td>
+            <td class="table-no">{{ kurs.tabela }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pusty stan -->
+<div class="empty-state" *ngIf="!isLoading && rateGroups.length === 0 && !errorMessage">
+  <p>Kliknij „Wyświetl kursy" aby zobaczyć dane, lub najpierw pobierz je z NBP.</p>
+</div>

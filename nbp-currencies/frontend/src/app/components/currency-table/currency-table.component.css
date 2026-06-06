@@ -1,0 +1,114 @@
+/* Style komponentu tabeli kursów walut */
+
+.stats-bar {
+  display: flex;
+  gap: 24px;
+  background-color: #e3f2fd;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #1565c0;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: #1a3a5c;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  min-width: 150px;
+}
+
+.form-group--action {
+  margin-top: 4px;
+}
+
+.result-group {
+  margin-bottom: 24px;
+}
+
+.group-title {
+  font-size: 15px;
+  color: #1a3a5c;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background-color: #e8f0fe;
+  border-left: 4px solid #1a3a5c;
+  border-radius: 0 4px 4px 0;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.rate-value {
+  font-family: 'Courier New', monospace;
+  text-align: right;
+}
+
+.table-no {
+  color: #888;
+  font-size: 12px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 4px;
+  opacity: 0.7;
+}
+
+.btn-close:hover {
+  opacity: 1;
+}
